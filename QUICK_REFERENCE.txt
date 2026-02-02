@@ -1,0 +1,193 @@
+# QUICK REFERENCE CARD
+
+## Installation (One-Time Setup)
+
+```bash
+# 1. Create virtual environment
+python -m venv venv
+
+# 2. Activate (Windows PowerShell)
+.\venv\Scripts\Activate.ps1
+
+# 3. Or activate (Windows CMD)
+venv\Scripts\activate.bat
+
+# 4. Install dependencies
+pip install -r requirements.txt
+
+# 5. Validate (optional)
+python validate_setup.py
+```
+
+---
+
+## Running the App
+
+```bash
+python main.py
+```
+
+---
+
+## Gestures Cheat Sheet
+
+| Gesture | Action | Notes |
+|---------|--------|-------|
+| ☝️ Index up | Move cursor | Smooth, jitter-free movement |
+| 🤏 Pinch quick | Left-click | Quick thumb+index tap |
+| 🤏 Pinch hold | Drag | Hold >0.05s for drag mode |
+| ✌️ Two fingers | Right-click | Index+middle extended |
+| 👍 Thumbs up | Scroll up | Or hand motion (fallback) |
+| 👎 Thumbs down | Scroll down | Or hand motion (fallback) |
+| ✋→✊ Palm→Fist | Screenshot | Save to screenshots/ folder |
+
+---
+
+## Hotkeys
+
+| Key | Action |
+|-----|--------|
+| **Q** | Quit |
+| **P** | Pause control |
+| **H** | Show/hide help |
+| **ESC** | Emergency stop |
+
+---
+
+## Cooldowns (Default)
+
+| Gesture | Cooldown | Why |
+|---------|----------|-----|
+| Click | 0.4s | Prevent click spam |
+| Right-click | 0.8s | Prevent right-click spam |
+| Scroll | 0.15s | Smooth scrolling |
+| Screenshot | 2.0s | Prevent rapid captures |
+
+---
+
+## Troubleshooting Quick Fixes
+
+| Problem | Quick Fix |
+|---------|-----------|
+| Camera not working | Grant camera permission in Windows Settings |
+| Gesture not detected | Better lighting, extend fingers clearly |
+| Mouse jittery | Increase smoothing in config.py |
+| Click spam | Increase click_cooldown in config.py |
+| Pinch too sensitive | Increase PINCH_ENTER_THRESHOLD in config.py |
+
+---
+
+## File Locations
+
+| What | Where |
+|------|-------|
+| Main app | main.py |
+| Gesture detection | src/gesture_engine.py |
+| Mouse control | src/mouse_controller.py |
+| Helper functions | src/utils.py |
+| Settings | config.py |
+| Screenshots | screenshots/ (auto-created) |
+| Main docs | README.md |
+| Setup guide | QUICKSTART.md |
+| Gesture tuning | GESTURE_DETECTION_GUIDE.md |
+
+---
+
+## Key Values to Tune
+
+**In config.py:**
+- `PINCH_ENTER_THRESHOLD` - How tight pinch needs to be (default 0.05)
+- `CURSOR_SMOOTHING_ALPHA` - Cursor smoothness (0.1-0.7)
+- `MIN_DETECTION_CONFIDENCE` - Hand detection quality (0.5-0.9)
+- `FINGER_EXTENSION_MARGIN` - How extended finger needs to be
+
+**In main.py:**
+- Scroll smoothing alpha (line ~38)
+- Right-click cooldown (line ~73)
+
+---
+
+## Typical Setup Time
+
+- **Install deps:** 2-3 minutes
+- **First run:** 10 seconds
+- **Grant camera permission:** 5 seconds
+- **Ready to use:** Done!
+
+---
+
+## Safety Features
+
+✅ PyAutoGUI failsafe (mouse to corner stops actions)
+✅ Emergency stop key (ESC)
+✅ Cooldown timers (prevent spam)
+✅ Bounds checking (cursor stays on screen)
+✅ Error handling (no crashes on bad input)
+
+---
+
+## Performance Targets
+
+| Metric | Target |
+|--------|--------|
+| FPS | 20+ (actual ~30) |
+| Latency | <200ms |
+| CPU | <30% |
+| Memory | <200MB |
+
+---
+
+## Documentation Files
+
+1. **README.md** - Start here (setup, features, troubleshooting)
+2. **QUICKSTART.md** - 1-minute setup (for impatient users)
+3. **GESTURE_DETECTION_GUIDE.md** - How gestures work + tuning
+4. **ARCHITECTURE.md** - System design details
+5. **PROJECT_SUMMARY.md** - Complete project overview
+6. **config.py** - Commented configuration template
+
+---
+
+## Common Commands
+
+```bash
+# Check if setup is correct
+python validate_setup.py
+
+# Run the app
+python main.py
+
+# Update dependencies
+pip install -r requirements.txt --upgrade
+
+# Check installed packages
+pip list
+
+# View configuration
+python config.py
+```
+
+---
+
+## Contact / Support
+
+1. Check README.md troubleshooting section
+2. Read GESTURE_DETECTION_GUIDE.md for gesture-specific issues
+3. Run validate_setup.py to check environment
+4. Enable DEBUG_MODE in config.py for verbose output
+
+---
+
+## Version Info
+
+- Python: 3.8+
+- OpenCV: 4.8.1.78
+- MediaPipe: 0.10.5
+- PyAutoGUI: 0.9.53
+- NumPy: 1.24.3
+
+---
+
+**Print This Card!** Keep it next to your desk for quick reference.
+
+Print-friendly version available in markdown format.
